@@ -106,6 +106,36 @@ export function createPreset(input = {}) {
   }
   writeFileSync(ymlPath, yml, 'utf8');
 
+  for (const language of ['zh', 'en']) {
+    const localePath = join(dir, 'locale', `${language}.json`);
+    const locale = JSON.parse(readFileSync(localePath, 'utf8'));
+    locale.meta.title = displayName;
+    locale.meta.description = `${description} ${locale.meta.description}`;
+    writeFileSync(localePath, JSON.stringify(locale, null, 2) + '\n', 'utf8');
+  }
+
+  let hash = 2166136261;
+  for (const character of id) {
+    hash = Math.imul(hash ^ character.charCodeAt(0), 16777619);
+  }
+  const colors = ['#C06046', '#427C78', '#7961A4', '#A87936', '#4A71A0', '#A7577B', '#53825B', '#926D50'];
+  const marks = [
+    '<circle cx="18" cy="18" r="4.5" fill="none" stroke="ACCENT" stroke-width="2"/><circle cx="18" cy="18" r="1" fill="ACCENT"/>',
+    '<path d="M18 13l5 5-5 5-5-5z" fill="none" stroke="ACCENT" stroke-width="2" stroke-linejoin="round"/>',
+    '<path d="M14 14h8m-8 4h8m-8 4h8" fill="none" stroke="ACCENT" stroke-width="2" stroke-linecap="round"/>',
+    '<path d="M18 13v10m-5-5h10" fill="none" stroke="ACCENT" stroke-width="2" stroke-linecap="round"/><circle cx="18" cy="18" r="2" fill="ACCENT"/>',
+  ];
+  const color = colors[(hash >>> 16) % colors.length];
+  const mark = marks[(hash >>> 24) % marks.length].replaceAll('ACCENT', color);
+  const icon = [
+    '<svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 36 36">',
+    '  <rect x="6.5" y="8.5" width="23" height="19" rx="3.5" fill="none" stroke="#5A6B85" stroke-width="2"/>',
+    `  ${mark}`,
+    '</svg>',
+    '',
+  ].join('\n');
+  writeFileSync(join(dir, 'icon.svg'), icon, 'utf8');
+
   return {
     dir,
     packageName,

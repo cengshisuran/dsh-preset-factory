@@ -28,7 +28,8 @@ AI 做三件事：
 |---|---|---|
 | 包名 | `__PACKAGE_NAME__` | `@local/dsh-<id>-preset`（目录 `<id>-preset`） |
 | 预设 id | `__PRESET_ID__` | 用户给的 `<id>`；声明行 id 为 `preset-<id>` |
-| 显示名 | `__PRESET_NAME__` | 用户给的名字 |
+| 显示名 | `__PRESET_NAME__` | 用户给的名字；生成包的中英文插件标题也同步为这个名字 |
+| 图标 | 模板的 `icon.svg` | 按预设 id 生成稳定的颜色与几何记号，避免生成包共用图标 |
 | 说明 | `__DESCRIPTION__` | 用户给的说明，缺省为「`<名字>：基于 Claude 预设模板创建的自定义预设。`」 |
 | 排序 | `__PRESET_ORDER__` | 默认 100 |
 | 提示词/压缩插件 | `name: '__PACKAGE_NAME__'`、`'__PACKAGE_NAME__/compaction'` | 指向新包自己带的代码 |
@@ -93,7 +94,7 @@ dsh-preset-factory/
 
 - 只改 `template/` 下的文件；保留 5 个占位符：`__PACKAGE_NAME__`、`__PRESET_ID__`、`__PRESET_NAME__`、`__DESCRIPTION__`、`__PRESET_ORDER__`（`package.json` 里的 name/description 由代码直接写，不依赖占位符）。
 - DSH 升级后，如果官方预设新增/改名了工具行，以 `app.asar` 里的 `@deepseek-ai/dsh-web-app/presets/standard.patch.yml` 为准核对 `template/cordis.patch.yml` 的插件清单；已退役的插件不要再加回来。
-- 改完跑一遍 `node test/factory.test.mjs`。已生成的旧预设不会自动更新（每个预设目录是一份独立副本）；要更新时手动改对应目录里的副本，并记得重启。
+- 改完跑一遍 `node test/factory.test.mjs`。已生成的旧预设不会自动更新（每个预设目录是一份独立副本）；要让旧包在插件列表里改名、换图标，需单独更新其 `locale/` 和 `icon.svg`，再让 DSH 重新加载该包。
 
 ## 已知边界
 
