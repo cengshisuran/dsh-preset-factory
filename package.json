@@ -1,0 +1,33 @@
+{
+  "name": "dsh-preset-factory",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "预设工坊：把可用的 Claude 预设方案封成模板，并提供 preset_create 工具，按用户给的名字和 id 生成新的 DSH 智能体预设 bundle。",
+  "license": "MIT",
+  "author": "cengshisuran",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/cengshisuran/dsh-preset-factory.git"
+  },
+  "homepage": "https://github.com/cengshisuran/dsh-preset-factory#readme",
+  "main": "./index.js",
+  "exports": {
+    ".": "./index.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "cordis.patch.yml",
+    "template",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node test/factory.test.mjs"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}

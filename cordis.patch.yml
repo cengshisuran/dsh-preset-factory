@@ -1,0 +1,5 @@
+# dsh-preset-factory — 预设工坊（宿主插件，提供 preset_create 工具）
+# 安装后需重启 DSH 桌面端，工具才会出现；此插件不声明任何预设。
+- insert:
+    - id: preset-factory
+      name: 'dsh-preset-factory'
