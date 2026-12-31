@@ -64,6 +64,16 @@ try {
     assert.ok(!JSON.stringify(pkg).includes('__PACKAGE_NAME__'));
     assert.ok(!JSON.stringify(pkg).includes('__DESCRIPTION__'));
   });
+  ok('plugin list title and icon identify the new preset', () => {
+    for (const language of ['zh', 'en']) {
+      const locale = JSON.parse(readFileSync(join(r.dir, 'locale', `${language}.json`), 'utf8'));
+      assert.equal(locale.meta.title, '写作助手');
+      assert.ok(locale.meta.description.startsWith('写作助手：基于 Claude 预设模板创建的自定义预设。'));
+    }
+    const icon = readFileSync(join(r.dir, 'icon.svg'), 'utf8');
+    assert.ok(icon.includes('viewBox="0 0 36 36"'));
+    assert.ok(!icon.includes('Claude Code preset'));
+  });
   ok('cordis.patch.yml is rewritten and self-contained', () => {
     const y = readFileSync(join(r.dir, 'cordis.patch.yml'), 'utf8');
     assert.ok(y.includes('    - id: preset-writer-test\n'));
@@ -99,6 +109,8 @@ try {
     assert.equal(good.ok, true);
     assert.ok(good.dir.endsWith('en-test-preset'));
     assert.ok(/install_bundle/.test(good.message));
+    assert.equal(JSON.parse(readFileSync(join(good.dir, 'locale', 'zh.json'), 'utf8')).meta.title, '英文名');
+    assert.notEqual(readFileSync(join(good.dir, 'icon.svg'), 'utf8'), readFileSync(join(r.dir, 'icon.svg'), 'utf8'));
   });
   const bad = await registered[0].execute({ name: 'no-id' });
   ok('preset_create rejects a missing id', () => {
